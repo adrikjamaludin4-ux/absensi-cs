@@ -47,6 +47,11 @@
                 <span>📝</span> Data Izin / Sakit
             </a>
 
+            <a href="{{ route('admin.cs-accounts.index') }}"
+               class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
+                <span>👥</span> Manajemen Akun CS
+            </a>
+
             <a href="{{ route('profile.edit') }}"
                class="block rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
                 <span>👤</span> Profil Saya

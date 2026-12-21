@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminCsAccountController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTaskController;
 use App\Http\Controllers\AttendanceLocationController;
@@ -22,6 +23,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/tasks', [AdminTaskController::class, 'store'])->name('admin.tasks.store');
     Route::put('/admin/tasks/{task}', [AdminTaskController::class, 'update'])->name('admin.tasks.update');
     Route::delete('/admin/tasks/{task}', [AdminTaskController::class, 'destroy'])->name('admin.tasks.destroy');
+
+    // Manajemen Akun Cleaning Service (Admin)
+    Route::get('/admin/akun-cs', [AdminCsAccountController::class, 'index'])->name('admin.cs-accounts.index');
+    Route::post('/admin/akun-cs', [AdminCsAccountController::class, 'store'])->name('admin.cs-accounts.store');
+    Route::put('/admin/akun-cs/{user}', [AdminCsAccountController::class, 'update'])->name('admin.cs-accounts.update');
+    Route::delete('/admin/akun-cs/{user}', [AdminCsAccountController::class, 'destroy'])->name('admin.cs-accounts.destroy');
 });
 
 // Dashboard Satpam
