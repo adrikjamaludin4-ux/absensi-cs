@@ -52,6 +52,11 @@
                 <span>👥</span> Manajemen Akun CS
             </a>
 
+            <a href="{{ route('admin.attendance-settings.edit') }}"
+               class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
+                <span>⏰</span> Pengaturan Jam Absensi
+            </a>
+
             <a href="{{ route('profile.edit') }}"
                class="block rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
                 <span>👤</span> Profil Saya

@@ -123,9 +123,9 @@
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
                                     @if ($timeStatus['action_type'] === 'masuk')
-                                        Sesi Presensi Masuk (05.00 - 05.30 WIB)
+                                        Sesi Presensi Masuk ({{ $timeStatus['masuk_range'] }})
                                     @elseif ($timeStatus['action_type'] === 'pulang')
-                                        Sesi Presensi Pulang (15.00 - 18.00 WIB)
+                                        Sesi Presensi Pulang ({{ $timeStatus['pulang_range'] }})
                                     @else
                                         Status Presensi
                                     @endif
@@ -187,7 +187,7 @@
                                     <div class="rounded-xl bg-white px-4 py-2 shadow-sm text-right">
                                         <p class="text-xs text-slate-500">Sesi Presensi Aktif</p>
                                         <p class="text-sm font-bold text-emerald-700 uppercase">
-                                            {{ $timeStatus['action_type'] === 'masuk' ? 'Presensi Masuk (05.00 - 05.30 WIB)' : 'Presensi Pulang (15.00 - 18.00 WIB)' }}
+                                            {{ $timeStatus['action_type'] === 'masuk' ? 'Presensi Masuk (' . $timeStatus['masuk_range'] . ')' : 'Presensi Pulang (' . $timeStatus['pulang_range'] . ')' }}
                                         </p>
                                     </div>
                                 </div>

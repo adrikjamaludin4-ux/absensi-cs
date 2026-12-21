@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Attendance;
+use App\Models\AttendanceSetting;
 use App\Models\LeaveRequest;
 use Carbon\Carbon;
 
@@ -86,11 +87,29 @@ class AttendanceLocationService
 
         $restrictHours = config('attendance.restrict_hours', true);
 
+        // Ambil pengaturan jam dinamis dari database
+        $setting = AttendanceSetting::current();
+        $toMinutes = function (string $time): int {
+            [$h, $m] = array_map('intval', explode(':', substr($time, 0, 5)));
+            return ($h * 60) + $m;
+        };
+        $fmt = fn(string $time): string => str_replace(':', '.', substr($time, 0, 5));
+
+        $mStartLabel = $fmt($setting->jam_masuk_mulai);
+        $mEndLabel   = $fmt($setting->jam_masuk_selesai);
+        $pStartLabel = $fmt($setting->jam_pulang_mulai);
+        $pEndLabel   = $fmt($setting->jam_pulang_selesai);
+
+        $masukRange  = "{$mStartLabel} - {$mEndLabel} WIB";
+        $pulangRange = "{$pStartLabel} - {$pEndLabel} WIB";
+        $masukShort  = "{$mStartLabel}-{$mEndLabel}";
+        $pulangShort = "{$pStartLabel}-{$pEndLabel}";
+
         // Batas Menit (WIB)
-        $mStart = 5 * 60;        // 05:00 = 300
-        $mEnd   = 5 * 60 + 30;   // 05:30 = 330
-        $pStart = 15 * 60;       // 15:00 = 900
-        $pEnd   = 18 * 60;       // 18:00 = 1080
+        $mStart = $toMinutes($setting->jam_masuk_mulai);
+        $mEnd   = $toMinutes($setting->jam_masuk_selesai);
+        $pStart = $toMinutes($setting->jam_pulang_mulai);
+        $pEnd   = $toMinutes($setting->jam_pulang_selesai);
 
         $canClockIn = false;
         $canClockOut = false;
@@ -113,8 +132,11 @@ class AttendanceLocationService
                 'banner_message' => "Anda tercatat tidak hadir hari ini dengan status {$leaveRequest->kategori}. Alasan: {$leaveRequest->alasan}",
                 'attendance' => $attendance,
                 'leave_request' => $leaveRequest,
-                'masuk_range' => '05.00 - 05.30 WIB',
-                'pulang_range' => '15.00 - 18.00 WIB',
+                'masuk_range' => $masukRange,
+                'pulang_range' => $pulangRange,
+                'masuk_short' => $masukShort,
+                'pulang_short' => $pulangShort,
+                'pulang_start_label' => $pStartLabel,
             ];
         }
 
@@ -151,8 +173,11 @@ class AttendanceLocationService
                 'banner_message' => $bannerMessage,
                 'attendance' => $attendance,
                 'leave_request' => null,
-                'masuk_range' => '05.00 - 05.30 WIB',
-                'pulang_range' => '15.00 - 18.00 WIB',
+                'masuk_range' => $masukRange,
+                'pulang_range' => $pulangRange,
+                'masuk_short' => $masukShort,
+                'pulang_short' => $pulangShort,
+                'pulang_start_label' => $pStartLabel,
             ];
         }
 
@@ -232,8 +257,11 @@ class AttendanceLocationService
             'banner_message' => $bannerMessage,
             'attendance' => $attendance,
             'leave_request' => null,
-            'masuk_range' => '05.00 - 05.30 WIB',
-            'pulang_range' => '15.00 - 18.00 WIB',
+            'masuk_range' => $masukRange,
+            'pulang_range' => $pulangRange,
+            'masuk_short' => $masukShort,
+            'pulang_short' => $pulangShort,
+            'pulang_start_label' => $pStartLabel,
         ];
     }
 }

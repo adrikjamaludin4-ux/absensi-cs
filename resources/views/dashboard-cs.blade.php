@@ -205,7 +205,7 @@
                     <!-- Jam Masuk -->
                     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Jam Masuk (05.00-05.30)</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Jam Masuk ({{ $timeStatus['masuk_short'] }})</p>
                             <span class="rounded-xl bg-blue-50 p-2 text-lg">🌅</span>
                         </div>
                         <h3 class="mt-3 text-2xl font-bold {{ $timeStatus['attendance'] && $timeStatus['attendance']->clock_in ? 'text-emerald-600' : 'text-slate-700' }}">
@@ -219,7 +219,7 @@
                     <!-- Jam Pulang -->
                     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Jam Pulang (15.00-18.00)</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Jam Pulang ({{ $timeStatus['pulang_short'] }})</p>
                             <span class="rounded-xl bg-orange-50 p-2 text-lg">🌇</span>
                         </div>
                         <h3 class="mt-3 text-2xl font-bold {{ $timeStatus['attendance'] && $timeStatus['attendance']->clock_out ? 'text-blue-600' : 'text-slate-700' }}">
@@ -240,7 +240,7 @@
                             Shift Pagi - Sore
                         </h3>
                         <p class="mt-1 text-xs text-slate-500">
-                            Masuk: 05.00-05.30 | Pulang: 15.00-18.00
+                            Masuk: {{ $timeStatus['masuk_short'] }} | Pulang: {{ $timeStatus['pulang_short'] }}
                         </p>
                     </div>
 
@@ -289,11 +289,11 @@
                                     <div>
                                         <h4 class="font-bold text-slate-900">
                                             @if ($timeStatus['action_type'] === 'masuk')
-                                                Presensi Masuk (05.00 - 05.30 WIB)
+                                                Presensi Masuk ({{ $timeStatus['masuk_range'] }})
                                             @elseif ($timeStatus['action_type'] === 'pulang')
-                                                Presensi Pulang (15.00 - 18.00 WIB)
+                                                Presensi Pulang ({{ $timeStatus['pulang_range'] }})
                                             @elseif ($timeStatus['action_type'] === 'menunggu_pulang')
-                                                Presensi Pulang (Dibuka 15.00 WIB)
+                                                Presensi Pulang (Dibuka {{ $timeStatus['pulang_start_label'] }} WIB)
                                             @else
                                                 Presensi Hari Ini Selesai
                                             @endif

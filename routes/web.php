@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminAttendanceSettingController;
 use App\Http\Controllers\AdminCsAccountController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminTaskController;
@@ -29,6 +30,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/akun-cs', [AdminCsAccountController::class, 'store'])->name('admin.cs-accounts.store');
     Route::put('/admin/akun-cs/{user}', [AdminCsAccountController::class, 'update'])->name('admin.cs-accounts.update');
     Route::delete('/admin/akun-cs/{user}', [AdminCsAccountController::class, 'destroy'])->name('admin.cs-accounts.destroy');
+
+    // Pengaturan Jam Absensi (Admin)
+    Route::get('/admin/pengaturan-absensi', [AdminAttendanceSettingController::class, 'edit'])->name('admin.attendance-settings.edit');
+    Route::put('/admin/pengaturan-absensi', [AdminAttendanceSettingController::class, 'update'])->name('admin.attendance-settings.update');
 });
 
 // Dashboard Satpam
