@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminCsAccountTest extends TestCase
@@ -38,7 +40,9 @@ class AdminCsAccountTest extends TestCase
 
         $response = $this->actingAs($admin)->post(route('admin.cs-accounts.store'), [
             'name' => 'Petugas Baru',
-            'email' => 'petugas.baru@cs.local',
+            'tempat_lahir' => 'Ponorogo',
+            'tanggal_lahir' => '1998-05-12',
+            'no_whatsapp' => '081234567890',
             'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
         ]);
@@ -46,9 +50,11 @@ class AdminCsAccountTest extends TestCase
         $response->assertRedirect(route('admin.cs-accounts.index'));
         $response->assertSessionHas('success');
 
-        $created = User::where('email', 'petugas.baru@cs.local')->first();
+        $created = User::where('name', 'Petugas Baru')->first();
         $this->assertNotNull($created);
         $this->assertSame('cs', $created->role);
+        $this->assertSame('Ponorogo', $created->tempat_lahir);
+        $this->assertSame('081234567890', $created->no_whatsapp);
         $this->assertTrue(Hash::check('rahasia123', $created->password));
 
         // Pastikan akun CS baru bisa login
@@ -76,7 +82,9 @@ class AdminCsAccountTest extends TestCase
         // Update tanpa mengganti password
         $response1 = $this->actingAs($admin)->put(route('admin.cs-accounts.update', $cs), [
             'name' => 'Nama Baru',
-            'email' => 'lama@cs.local',
+            'tempat_lahir' => 'Madiun',
+            'tanggal_lahir' => '1999-01-15',
+            'no_whatsapp' => '089876543210',
             'password' => '',
             'password_confirmation' => '',
         ]);
@@ -85,12 +93,13 @@ class AdminCsAccountTest extends TestCase
         $response1->assertSessionHas('success');
         $cs->refresh();
         $this->assertSame('Nama Baru', $cs->name);
+        $this->assertSame('Madiun', $cs->tempat_lahir);
+        $this->assertSame('089876543210', $cs->no_whatsapp);
         $this->assertTrue(Hash::check('passwordlama', $cs->password));
 
         // Update dengan mengganti password
         $response2 = $this->actingAs($admin)->put(route('admin.cs-accounts.update', $cs), [
             'name' => 'Nama Baru Lagi',
-            'email' => 'baru@cs.local',
             'password' => 'passwordbaru123',
             'password_confirmation' => 'passwordbaru123',
         ]);
@@ -99,7 +108,6 @@ class AdminCsAccountTest extends TestCase
         $response2->assertSessionHas('success');
         $cs->refresh();
         $this->assertSame('Nama Baru Lagi', $cs->name);
-        $this->assertSame('baru@cs.local', $cs->email);
         $this->assertTrue(Hash::check('passwordbaru123', $cs->password));
     }
 
@@ -119,5 +127,42 @@ class AdminCsAccountTest extends TestCase
         $response->assertRedirect(route('admin.cs-accounts.index'));
         $response->assertSessionHas('success');
         $this->assertDatabaseMissing('users', ['id' => $cs->id]);
+    }
+
+    public function test_user_can_update_profile_with_photo_ttl_and_whatsapp(): void
+    {
+        Storage::fake('public');
+
+        $cs = User::factory()->create([
+            'role' => 'cs',
+            'name' => 'Petugas CS',
+            'email' => 'petugas@cs.local',
+        ]);
+
+        $file = UploadedFile::fake()->image('avatar.jpg', 200, 200);
+
+        $response = $this->actingAs($cs)->patch(route('profile.update'), [
+            'name' => 'Petugas CS Updated',
+            'foto' => $file,
+            'tempat_lahir' => 'Ponorogo',
+            'tanggal_lahir' => '1998-05-12',
+            'no_whatsapp' => '081234567890',
+        ]);
+
+        $response->assertRedirect(route('profile.edit'));
+        $cs->refresh();
+
+        $this->assertSame('Petugas CS Updated', $cs->name);
+        $this->assertSame('Ponorogo', $cs->tempat_lahir);
+        $this->assertSame('081234567890', $cs->no_whatsapp);
+        $this->assertNotNull($cs->foto);
+        Storage::disk('public')->assertExists($cs->foto);
+
+        $viewResponse = $this->actingAs($cs)->get(route('profile.edit'));
+        $viewResponse->assertStatus(200);
+        $viewResponse->assertSee('081234567890');
+        $viewResponse->assertSee('Ponorogo');
+        $viewResponse->assertDontSee('Bergabung Sejak');
+        $viewResponse->assertDontSee('petugas@cs.local');
     }
 }

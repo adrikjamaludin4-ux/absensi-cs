@@ -130,8 +130,8 @@
                     <input type="text"
                            name="search"
                            value="{{ $search }}"
-                           placeholder="Cari nama atau email petugas CS..."
-                           class="w-full sm:w-72 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                           placeholder="Cari nama, no. WhatsApp, atau tempat lahir..."
+                           class="w-full sm:w-80 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
                     <button type="submit"
                             class="rounded-xl bg-blue-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800">
                         Cari
@@ -158,37 +158,58 @@
                         <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                             <tr>
                                 <th class="px-5 py-4">No</th>
-                                <th class="px-5 py-4">Nama Lengkap</th>
-                                <th class="px-5 py-4">Email</th>
+                                <th class="px-5 py-4">Petugas CS</th>
+                                <th class="px-5 py-4">Tempat, Tanggal Lahir</th>
+                                <th class="px-5 py-4">Nomor WhatsApp</th>
                                 <th class="px-5 py-4">Status Akun</th>
-                                <th class="px-5 py-4">Tanggal Dibuat</th>
                                 <th class="px-5 py-4 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse($accounts as $index => $account)
+                                @php
+                                    $ttlParts = [];
+                                    if ($account->tempat_lahir) {
+                                        $ttlParts[] = $account->tempat_lahir;
+                                    }
+                                    if ($account->tanggal_lahir) {
+                                        $ttlParts[] = $account->tanggal_lahir->locale('id')->translatedFormat('d F Y');
+                                    }
+                                    $ttlDisplay = count($ttlParts) > 0 ? implode(', ', $ttlParts) : '-';
+                                @endphp
                                 <tr class="hover:bg-slate-50/70">
                                     <td class="px-5 py-4 text-slate-500">
                                         {{ $accounts->firstItem() + $index }}
                                     </td>
-                                    <td class="px-5 py-4 font-semibold text-slate-800">
-                                        {{ $account->name }}
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center gap-3">
+                                            @if($account->foto)
+                                                <img src="{{ asset('storage/' . $account->foto) }}"
+                                                     alt="{{ $account->name }}"
+                                                     class="h-10 w-10 rounded-full object-cover border border-slate-200">
+                                            @else
+                                                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold uppercase text-orange-600">
+                                                    {{ strtoupper(substr($account->name, 0, 1)) }}
+                                                </div>
+                                            @endif
+                                            <span class="font-semibold text-slate-800">{{ $account->name }}</span>
+                                        </div>
                                     </td>
                                     <td class="px-5 py-4 text-slate-600">
-                                        {{ $account->email }}
+                                        {{ $ttlDisplay }}
+                                    </td>
+                                    <td class="px-5 py-4 text-slate-600">
+                                        {{ $account->no_whatsapp ?: '-' }}
                                     </td>
                                     <td class="px-5 py-4">
                                         <span class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
                                             Aktif
                                         </span>
                                     </td>
-                                    <td class="px-5 py-4 text-slate-500">
-                                        {{ $account->created_at?->format('d M Y, H:i') ?? '-' }}
-                                    </td>
                                     <td class="px-5 py-4 text-right">
                                         <div class="inline-flex items-center gap-2">
                                             <button type="button"
-                                                    onclick="openEditModal({{ $account->id }}, @js($account->name), @js($account->email))"
+                                                    onclick="openEditModal({{ $account->id }}, @js($account->name), @js($account->tempat_lahir ?? ''), @js($account->tanggal_lahir?->format('Y-m-d') ?? ''), @js($account->no_whatsapp ?? ''))"
                                                     class="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100">
                                                 Edit
                                             </button>
@@ -236,17 +257,36 @@
             <button type="button" onclick="closeCreateModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
         </div>
 
-        <form method="POST" action="{{ route('admin.cs-accounts.store') }}" class="mt-5 space-y-4">
+        <form method="POST" action="{{ route('admin.cs-accounts.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-semibold text-slate-700">Nama Lengkap</label>
+                <label class="block text-sm font-semibold text-slate-700">Foto Profil (Opsional)</label>
+                <input type="file" name="foto" accept="image/jpeg,image/png,image/jpg"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-blue-700">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">Nama Pengguna</label>
                 <input type="text" name="name" value="{{ old('name') }}" required
                        class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
             </div>
 
+            <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Tempat Lahir</label>
+                    <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir') }}" placeholder="Contoh: Ponorogo"
+                           class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Tanggal Lahir</label>
+                    <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}"
+                           class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                </div>
+            </div>
+
             <div>
-                <label class="block text-sm font-semibold text-slate-700">Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" required
+                <label class="block text-sm font-semibold text-slate-700">Nomor WhatsApp</label>
+                <input type="text" name="no_whatsapp" value="{{ old('no_whatsapp') }}" placeholder="Contoh: 081234567890"
                        class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
             </div>
 
@@ -284,18 +324,37 @@
             <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
         </div>
 
-        <form id="editForm" method="POST" action="" class="mt-5 space-y-4">
+        <form id="editForm" method="POST" action="" enctype="multipart/form-data" class="mt-5 space-y-4">
             @csrf
             @method('PUT')
             <div>
-                <label class="block text-sm font-semibold text-slate-700">Nama Lengkap</label>
+                <label class="block text-sm font-semibold text-slate-700">Foto Profil Baru (Opsional)</label>
+                <input type="file" name="foto" accept="image/jpeg,image/png,image/jpg"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-blue-700">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">Nama Pengguna</label>
                 <input type="text" id="editName" name="name" required
                        class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
             </div>
 
+            <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Tempat Lahir</label>
+                    <input type="text" id="editTempatLahir" name="tempat_lahir" placeholder="Contoh: Ponorogo"
+                           class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Tanggal Lahir</label>
+                    <input type="date" id="editTanggalLahir" name="tanggal_lahir"
+                           class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                </div>
+            </div>
+
             <div>
-                <label class="block text-sm font-semibold text-slate-700">Email</label>
-                <input type="email" id="editEmail" name="email" required
+                <label class="block text-sm font-semibold text-slate-700">Nomor WhatsApp</label>
+                <input type="text" id="editNoWhatsapp" name="no_whatsapp" placeholder="Contoh: 081234567890"
                        class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
             </div>
 
@@ -338,10 +397,12 @@
         modal.classList.remove('flex');
     }
 
-    function openEditModal(id, name, email) {
+    function openEditModal(id, name, tempatLahir, tanggalLahir, noWhatsapp) {
         document.getElementById('editForm').action = `/admin/akun-cs/${id}`;
         document.getElementById('editName').value = name;
-        document.getElementById('editEmail').value = email;
+        document.getElementById('editTempatLahir').value = tempatLahir;
+        document.getElementById('editTanggalLahir').value = tanggalLahir;
+        document.getElementById('editNoWhatsapp').value = noWhatsapp;
 
         const modal = document.getElementById('editModal');
         modal.classList.remove('hidden');

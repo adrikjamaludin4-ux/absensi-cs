@@ -45,13 +45,25 @@
                 <p class="mt-1 text-sm text-slate-500">Kelola informasi akun Anda</p>
             </div>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit"
-                    class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-100">
-                    Keluar
-                </button>
-            </form>
+            <div class="flex items-center gap-3">
+                @if(auth()->user()->foto)
+                    <img src="{{ asset('storage/' . auth()->user()->foto) }}"
+                         alt="{{ auth()->user()->name }}"
+                         class="h-10 w-10 rounded-full object-cover border border-slate-200">
+                @else
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold uppercase text-orange-600">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                        class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-100">
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </header>
 
         <div class="mx-auto max-w-4xl space-y-6 p-5 md:p-8">
@@ -60,12 +72,17 @@
             <section class="overflow-hidden rounded-2xl bg-white shadow-sm">
                 <div class="bg-blue-800 p-6 text-white">
                     <div class="flex flex-wrap items-center gap-4">
-                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-400 text-2xl font-bold text-blue-950">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                        </div>
+                        @if(auth()->user()->foto)
+                            <img src="{{ asset('storage/' . auth()->user()->foto) }}"
+                                 alt="{{ auth()->user()->name }}"
+                                 class="h-16 w-16 rounded-2xl object-cover border-2 border-orange-400">
+                        @else
+                            <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-400 text-2xl font-bold text-blue-950">
+                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                            </div>
+                        @endif
                         <div>
                             <h3 class="text-xl font-bold">{{ auth()->user()->name }}</h3>
-                            <p class="mt-1 text-sm text-blue-100">{{ auth()->user()->email }}</p>
                             <span class="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
                                 {{ strtoupper(auth()->user()->role) }}
                             </span>
@@ -73,24 +90,33 @@
                     </div>
                 </div>
 
+                @php
+                    $ttlParts = [];
+                    if (auth()->user()->tempat_lahir) {
+                        $ttlParts[] = auth()->user()->tempat_lahir;
+                    }
+                    if (auth()->user()->tanggal_lahir) {
+                        $ttlParts[] = auth()->user()->tanggal_lahir->locale('id')->translatedFormat('d F Y');
+                    }
+                    $ttlDisplay = count($ttlParts) > 0 ? implode(', ', $ttlParts) : '-';
+                @endphp
+
                 <div class="grid gap-4 p-6 sm:grid-cols-2">
                     <div>
                         <p class="text-sm text-slate-500">Nama Pengguna</p>
                         <p class="mt-1 font-semibold">{{ auth()->user()->name }}</p>
                     </div>
                     <div>
-                        <p class="text-sm text-slate-500">Email</p>
-                        <p class="mt-1 font-semibold">{{ auth()->user()->email }}</p>
-                    </div>
-                    <div>
                         <p class="text-sm text-slate-500">Peran Akun</p>
                         <p class="mt-1 font-semibold">{{ strtoupper(auth()->user()->role) }}</p>
                     </div>
                     <div>
-                        <p class="text-sm text-slate-500">Bergabung Sejak</p>
-                        <p class="mt-1 font-semibold">
-                            {{ auth()->user()->created_at?->format('d-m-Y') ?? '-' }}
-                        </p>
+                        <p class="text-sm text-slate-500">Tempat, Tanggal Lahir</p>
+                        <p class="mt-1 font-semibold">{{ $ttlDisplay }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500">Nomor WhatsApp</p>
+                        <p class="mt-1 font-semibold">{{ auth()->user()->no_whatsapp ?: '-' }}</p>
                     </div>
                 </div>
             </section>
