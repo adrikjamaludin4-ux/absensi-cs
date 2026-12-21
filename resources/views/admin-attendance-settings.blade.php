@@ -37,11 +37,6 @@
                 <span>📋</span> Manajemen Penugasan
             </a>
 
-            <a href="{{ route('dashboard') }}#monitoring"
-               class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
-                <span>◷</span> Data Presensi CS
-            </a>
-
             <a href="{{ route('dashboard') }}#pengajuan-izin"
                class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
                 <span>📝</span> Data Izin / Sakit

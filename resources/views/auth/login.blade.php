@@ -44,6 +44,12 @@
                     <span class="rounded-lg bg-white/10 px-4 py-3">⌖ Validasi Lokasi</span>
                     <span class="rounded-lg bg-white/10 px-4 py-3">◷ Jadwal Kerja</span>
                 </div>
+
+                <div class="mt-8">
+                    <img src="{{ asset('images/ilustrasi-presensi.svg') }}"
+                         alt="Ilustrasi Presensi Cleaning Service"
+                         class="w-full max-w-md rounded-2xl bg-blue-900/40 p-3 shadow-lg border border-blue-700/50">
+                </div>
             </div>
 
             <p class="relative z-10 text-sm text-blue-200">

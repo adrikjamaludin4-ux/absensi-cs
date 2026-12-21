@@ -37,11 +37,6 @@
                 <span>📋</span> Manajemen Penugasan
             </a>
 
-            <a href="#monitoring"
-               class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
-                <span>◷</span> Data Presensi CS
-            </a>
-
             <a href="#rekap-tugas"
                class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-800">
                 <span>📸</span> Laporan Bukti Tugas
