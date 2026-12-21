@@ -6,11 +6,11 @@
 @section('page_subtitle', 'Kelola informasi akun Anda')
 
 @section('content')
-        <div class="mx-auto max-w-4xl space-y-6 p-5 md:p-8">
+<div class="p-5 md:p-8 space-y-6">
 
             <!-- Kartu informasi akun -->
-            <section class="overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div class="bg-blue-800 p-6 text-white">
+            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="bg-blue-900 p-6 text-white">
                     <div class="flex flex-wrap items-center gap-4">
                         @if(auth()->user()->foto)
                             <img src="{{ asset('storage/' . auth()->user()->foto) }}"
@@ -61,27 +61,17 @@
                 </div>
             </section>
 
-            <!-- Form edit profil Breeze -->
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 class="text-lg font-bold text-blue-900">Informasi Profil</h3>
-                <p class="mt-1 text-sm text-slate-500">
-                    Perbarui nama dan alamat email akun Anda.
-                </p>
-
-                <div class="mt-6">
-                    @include('profile.partials.update-profile-information-form')
+            <!-- Form edit profil -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="border-b border-slate-200 pb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Informasi Profil</h3>
+                    <p class="mt-1 text-sm text-slate-500">
+                        Perbarui foto profil, nama pengguna, tempat & tanggal lahir, serta nomor WhatsApp Anda.
+                    </p>
                 </div>
-            </section>
 
-            <!-- Form ubah password Breeze -->
-            <section class="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 class="text-lg font-bold text-blue-900">Keamanan Akun</h3>
-                <p class="mt-1 text-sm text-slate-500">
-                    Ganti password secara berkala untuk menjaga keamanan akun.
-                </p>
-
-                <div class="mt-6">
-                    @include('profile.partials.update-password-form')
+                <div class="mt-6 max-w-2xl">
+                    @include('profile.partials.update-profile-information-form')
                 </div>
             </section>
 
