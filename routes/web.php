@@ -25,6 +25,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/admin/tasks/{task}', [AdminTaskController::class, 'update'])->name('admin.tasks.update');
     Route::delete('/admin/tasks/{task}', [AdminTaskController::class, 'destroy'])->name('admin.tasks.destroy');
 
+    // Laporan Bukti Tugas & Data Izin / Sakit (Admin)
+    Route::get('/admin/laporan-tugas', [AdminDashboardController::class, 'taskReports'])->name('admin.task-reports.index');
+    Route::get('/admin/data-izin', [AdminDashboardController::class, 'leaveRequests'])->name('admin.leave-requests.index');
+
     // Manajemen Akun Cleaning Service (Admin)
     Route::get('/admin/akun-cs', [AdminCsAccountController::class, 'index'])->name('admin.cs-accounts.index');
     Route::post('/admin/akun-cs', [AdminCsAccountController::class, 'store'])->name('admin.cs-accounts.store');

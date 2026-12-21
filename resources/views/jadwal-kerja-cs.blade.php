@@ -1,117 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Kerja & Penugasan Rutin | Presensi Cleaning Service</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-slate-100 text-slate-800">
+@extends('layouts.app')
 
-@php
-    $user = auth()->user();
-@endphp
+@section('title', 'Jadwal Kerja & Tugas | Presensi Cleaning Service')
+@section('page_title', 'Jadwal Kerja & Tugas Rutin')
+@section('page_subtitle', 'Sistem Informasi Presensi Cleaning Service')
+@section('content')
 
-<div class="min-h-screen flex">
-
-    <!-- SIDEBAR -->
-    <aside class="hidden w-64 shrink-0 flex-col bg-blue-950 text-white md:flex">
-
-        <!-- Logo -->
-        <div class="border-b border-blue-900 px-6 py-6">
-            <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500 text-xl font-bold">
-                    CS
-                </div>
-                <div>
-                    <h1 class="font-bold tracking-wide">Presensi CS</h1>
-                    <p class="text-xs text-blue-200">Presensi Cleaning Service</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Menu -->
-        <div class="px-5 py-6">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-300">
-                Menu Cleaning Service
-            </p>
-
-            <nav class="space-y-2">
-                <a href="{{ route('dashboard.cs') }}"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                    <span>▦</span> Dashboard
-                </a>
-
-                <a href="{{ route('absensi.cs') }}"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                    <span>◷</span> Absensi
-                </a>
-
-                <a href="{{ route('jadwal.kerja.cs') }}"
-                    class="flex items-center gap-3 rounded-xl bg-orange-500 px-4 py-3 font-medium text-white shadow-sm">
-                    <span>📋</span> Jadwal & Penugasan
-                </a>
-
-                <a href="{{ route('izin.cs') }}"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                    <span>📝</span> Ajukan Izin / Sakit
-                </a>
-
-                <a href="{{ route('riwayat.absensi.cs') }}"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>&#128197;</span>
-                        Riwayat Absensi
-                </a>
-
-                <a href="{{ route('profile.edit') }}"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                    <span>👤</span> Profil Saya
-                </a>
-            </nav>
-        </div>
-
-        <!-- Informasi Sidebar -->
-        <div class="mt-auto p-5">
-            <div class="rounded-2xl border border-blue-800 bg-blue-900/60 p-4">
-                <p class="text-sm font-semibold">Tugas Pengecekan Rutin</p>
-                <p class="mt-1 text-xs leading-5 text-blue-200">
-                    Pastikan mengambil foto bukti setelah membersihkan fasilitas (toilet, ruang meeting zoom, dll.).
-                </p>
-            </div>
-        </div>
-
-    </aside>
-
-    <!-- KONTEN UTAMA -->
-    <main class="flex-1 min-w-0">
-
-        <!-- HEADER -->
-        <header class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
-            <div>
-                <h2 class="font-bold text-lg text-blue-950">Jadwal & Penugasan Rutin</h2>
-                <p class="text-xs text-slate-500">Sistem Informasi Presensi Cleaning Service</p>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-blue-50">
-                    <div class="hidden sm:block text-right">
-                        <p class="text-sm font-bold text-blue-950">{{ $user->name }}</p>
-                        <p class="text-xs text-slate-500">Cleaning Service</p>
-                    </div>
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold uppercase text-orange-700">
-                        {{ strtoupper(substr($user->name, 0, 1)) }}
-                    </div>
-                </a>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                        class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
-                        Keluar
-                    </button>
-                </form>
-            </div>
-        </header>
 
         <div class="p-5 md:p-8 space-y-6 max-w-7xl mx-auto">
 
@@ -424,5 +317,5 @@
     }
 </script>
 
-</body>
-</html>
+
+@endsection

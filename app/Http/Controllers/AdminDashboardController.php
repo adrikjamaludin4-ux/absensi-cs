@@ -99,4 +99,36 @@ class AdminDashboardController extends Controller
             'completedTasksCount'
         ));
     }
+
+    /**
+     * Halaman terpisah Laporan Bukti Tugas CS.
+     */
+    public function taskReports(Request $request)
+    {
+        $selectedDate = $request->input('date', Carbon::now('Asia/Jakarta')->toDateString());
+
+        $taskSubmissions = TaskSubmission::with(['task', 'user'])
+            ->where('tanggal', $selectedDate)
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('admin-task-reports', compact('selectedDate', 'taskSubmissions'));
+    }
+
+    /**
+     * Halaman terpisah Data Izin / Sakit CS.
+     */
+    public function leaveRequests(Request $request)
+    {
+        $kategori = $request->input('kategori', '');
+
+        $leaveRequests = LeaveRequest::with('user')
+            ->when($kategori !== '', fn($q) => $q->where('kategori', $kategori))
+            ->orderBy('date', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin-leave-requests', compact('leaveRequests', 'kategori'));
+    }
 }

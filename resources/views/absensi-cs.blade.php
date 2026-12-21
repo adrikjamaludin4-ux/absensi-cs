@@ -1,116 +1,11 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@section('title', 'Absensi CS | Presensi Cleaning Service')
+@section('page_title', 'Absensi Petugas')
+@section('page_subtitle', 'Sistem Informasi Presensi Cleaning Service')
+@section('body_attrs', 'onload="startCamera()"')
+@section('content')
 
-    <title>Absensi CS | Presensi Cleaning Service</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="min-h-screen bg-slate-100 text-slate-800" @if($timeStatus['can_action']) onload="startCamera()" @endif>
-
-    <div class="flex min-h-screen">
-
-        <!-- SIDEBAR -->
-        <aside class="hidden w-64 shrink-0 flex-col bg-blue-950 text-white md:flex">
-
-            <!-- Logo -->
-            <div class="border-b border-blue-900 px-6 py-6">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500 text-xl font-bold">
-                        CS
-                    </div>
-                    <div>
-                        <h1 class="font-bold tracking-wide">Presensi CS</h1>
-                        <p class="text-xs text-blue-200">Presensi Cleaning Service</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Menu -->
-            <div class="px-5 py-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-300">
-                    Menu Cleaning Service
-                </p>
-
-                <nav class="space-y-2">
-                    <a href="{{ route('dashboard.cs') }}"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>▦</span>
-                        Dashboard
-                    </a>
-
-                    <a href="{{ route('absensi.cs') }}"
-                        class="flex items-center gap-3 rounded-xl bg-orange-500 px-4 py-3 font-medium text-white">
-                        <span>◷</span>
-                        Absensi
-                    </a>
-
-                    <a href="{{ route('izin.cs') }}"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>📝</span>
-                        Ajukan Izin / Sakit
-                    </a>
-
-                    <a href="{{ route('jadwal.kerja.cs') }}"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>▤</span>
-                        Jadwal Kerja
-                    </a>
-
-                    <a href="{{ route('riwayat.absensi.cs') }}"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>&#128197;</span>
-                        Riwayat Absensi
-                    </a>
-
-                    <a href="{{ route('profile.edit') }}"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-blue-100 transition hover:bg-blue-900">
-                        <span>👤</span>
-                        Profil Saya
-                    </a>
-                </nav>
-            </div>
-
-            <div class="mt-auto p-5">
-                <div class="rounded-2xl border border-blue-800 bg-blue-900/60 p-4">
-                    <p class="text-sm font-semibold">Pelayanan Terbaik!</p>
-                    <p class="mt-1 text-xs leading-5 text-blue-200">
-                        Pastikan GPS dan Kamera depan aktif saat melakukan presensi.
-                    </p>
-                </div>
-            </div>
-
-        </aside>
-
-        <!-- KONTEN KANAN -->
-        <main class="min-w-0 flex-1">
-
-            <!-- HEADER -->
-            <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-                <div>
-                    <h2 class="font-bold text-lg text-blue-950">Verifikasi Absensi Petugas</h2>
-                    <p class="text-xs text-slate-500">Sistem Informasi Presensi Cleaning Service</p>
-                </div>
-
-                <div class="flex items-center gap-4">
-                    <div class="text-right">
-                        <p class="text-sm font-bold">{{ Auth::user()->name }}</p>
-                        <p class="text-xs text-slate-500">Cleaning Service</p>
-                    </div>
-
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit"
-                            class="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-100">
-                            Keluar
-                        </button>
-                    </form>
-                </div>
-            </header>
 
             <!-- AREA KONTEN -->
             <div class="px-4 py-8 md:px-8">
@@ -463,6 +358,5 @@
     </script>
     @endif
 
-</body>
 
-</html>
+@endsection
