@@ -331,7 +331,10 @@
                 })
                 .then(result => {
                     if (result.body.distance !== undefined && result.body.distance !== null) {
-                        document.getElementById('distance').textContent = result.body.distance + ' meter';
+                        const dist = parseFloat(result.body.distance);
+                        document.getElementById('distance').textContent = dist >= 1000
+                            ? `${(dist / 1000).toFixed(2)} km (${Math.round(dist)} meter)`
+                            : `${Math.round(dist)} meter`;
                     }
 
                     status.textContent = result.body.message;

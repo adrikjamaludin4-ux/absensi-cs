@@ -2,9 +2,9 @@
 <?php
 
 return [
-    'latitude' => env('ABSENSI_LATITUDE', -7.868279888411077),
+    'latitude' => env('ABSENSI_LATITUDE', -7.8672514),
 
-    'longitude' => env('ABSENSI_LONGITUDE', 111.46199600424778),
+    'longitude' => env('ABSENSI_LONGITUDE', 111.4884152),
 
     'radius' => (int) env('ABSENSI_RADIUS', 50),
 
